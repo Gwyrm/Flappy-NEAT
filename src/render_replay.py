@@ -39,7 +39,7 @@ def draw(surface, game, font, label):
                                (BIRD_X * SCALE, int(bird.y * SCALE)),
                                BIRD_RADIUS * SCALE)
     score = max(b.score for b in game.birds)
-    text = font.render(f"{label} — Score: {score}", True, (255, 255, 255))
+    text = font.render(f"{label} — Tuyaux : {score}", True, (255, 255, 255))
     surface.blit(text, (20, 20))
 
 

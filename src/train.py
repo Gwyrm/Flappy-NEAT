@@ -11,8 +11,8 @@ CONFIG_PATH = os.path.join(ROOT, "config-feedforward.txt")
 GENERATIONS_DIR = os.path.join(ROOT, "generations")
 BEST_PATH = os.path.join(ROOT, "best_genome.pkl")
 STATS_PATH = os.path.join(ROOT, "stats.json")
-MAX_FRAMES = 5000
-N_GENERATIONS = 50
+MAX_FRAMES = 10000
+N_GENERATIONS = 100
 TRAIN_SEED = 42
 
 
@@ -64,7 +64,7 @@ def eval_genomes(genomes, config):
             break
 
     for i, bird in enumerate(game.birds):
-        genome_list[i].fitness = bird.score
+        genome_list[i].fitness = bird.score + bird.frames / 600.0
 
 
 def run():

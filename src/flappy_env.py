@@ -17,7 +17,8 @@ class Bird:
         self.y = HEIGHT / 2
         self.vy = 0
         self.alive = True
-        self.score = 0
+        self.score = 0      # tuyaux passés
+        self.frames = 0     # frames de survie (tiebreak fitness)
 
     def jump(self):
         self.vy = JUMP_VELOCITY
@@ -31,6 +32,7 @@ class Pipe:
     def __init__(self, rng):
         self.x = WIDTH
         self.gap_y = rng.randint(100, HEIGHT - 100 - PIPE_GAP)
+        self.scored = False
 
     def step(self):
         self.x -= PIPE_SPEED
@@ -75,10 +77,15 @@ class Game:
             if act:
                 bird.jump()
             bird.step()
-            bird.score += 1
+            bird.frames += 1
 
         for p in self.pipes:
             p.step()
+            if not p.scored and p.x + PIPE_WIDTH < BIRD_X:
+                p.scored = True
+                for bird in self.birds:
+                    if bird.alive:
+                        bird.score += 1
 
         if self.frame % PIPE_SPAWN_INTERVAL == 0 and self.frame > 0:
             self.pipes.append(Pipe(self.rng))

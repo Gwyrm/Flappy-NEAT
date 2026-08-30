@@ -1,0 +1,1 @@
+On crée cent oiseaux artificiels, qui jouent en parallèle. Les premières générations s'écrasent presque immédiatement, à peine quelques tuyaux franchis.

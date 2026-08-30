@@ -6,3 +6,16 @@ venv/
 best_genome.pkl
 neat-checkpoint-*
 .DS_Store
+
+# --- regles communes aux projets video ---
+# Python
+*.pyc
+*.pyo
+
+# macOS
+
+# sorties generees (rendus, audio, logs) — ni les modeles ni les figures
+runs/**/*.mp4
+runs/**/*.wav
+runs/**/*.log
+runs/**/*.zip

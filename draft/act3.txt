@@ -1,0 +1,1 @@
+Voilà son cerveau au complet. On lui a donné trois informations : la hauteur du trou, sa position, et la distance au tuyau. Mais elle utilise surtout les deux premières. La distance, elle s'en sert dix fois moins.
